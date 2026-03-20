@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<ruleset name="PHP_CodeSniffer">
+    <description>BitWire PHP Coding standards</description>
+
+    <file>./src</file>
+    <file>index.php</file>
+
+    <exclude-pattern>*/tests/*</exclude-pattern>
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+
+    <config name="installed_paths" value="vendor/phpcompatibility/php-compatibility" />
+    <config name="testVersion" value="8.2-"/>
+
+    <arg name="colors" />
+    <arg name="parallel" value="16" />
+    <arg value="np"/>
+    <arg name="extensions" value="php" />
+
+    <!-- Don't hide tokenizer exceptions -->
+    <rule ref="Internal.Tokenizer.Exception">
+        <type>error</type>
+    </rule>
+
+    <rule ref="PSR1" />
+    <rule ref="PSR2" />
+
+    <rule ref="PHPCompatibility"/>
+
+    <rule ref="Generic.Arrays.DisallowLongArraySyntax" />
+    <rule ref="Generic.Files.LineEndings" />
+
+</ruleset>
