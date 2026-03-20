@@ -1,0 +1,41 @@
+{
+    "name": "bitwire/plain-url-shortener",
+    "description": "Simple url shortener in plain php",
+    "type": "project",
+    "license": "MIT",
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "version": "0.0.1",
+    "authors": [
+        {
+            "name": "Thomas Schmidt",
+            "email": "thomas.schmidt@deskhelper.de"
+        }
+    ],
+    "require": {
+        "php": "~8.2",
+        "ext-json": "*",
+        "ext-mysqli": "*"
+    },
+    "require-dev": {
+        "phpmd/phpmd": "^2.15",
+        "phpstan/phpstan": "^2.1",
+        "squizlabs/php_codesniffer": "^4.0",
+        "phpcompatibility/php-compatibility": "dev-develop"
+    }, 
+    "autoload": {
+        "psr-4": {
+            "Bitwire\\PlainUrlShortener\\": "src/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "scripts": {
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ]
+    }
+}
