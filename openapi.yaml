@@ -1,0 +1,82 @@
+openapi: 3.0.3
+info:
+  description: Documentation for the URL Shortener in plain PHP
+  version: 0.0.1
+  title: plain-url-shortener
+servers:
+  - url: 'https://maxenergy.de'
+    description: Production environment
+  - url: 'http://maxenergy.internal'
+    description: Local environment
+paths:
+  /{id}:
+    get:
+      summary: Get the long link for a shortUrl
+      parameters:
+        - in: path
+          name: id
+          description: ShortUrlId that points to a longUrl
+          required: true
+          schema:
+            type: integer
+      responses:
+        '302':
+          description: Found redirect to the longURL
+          headers:
+            Location:
+              description: The URL to redirect to
+              schema:
+                type: string
+                format: uri
+        '404':
+          description: No redirect found
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: "Not Found"
+  /shorten:
+    post:
+      summary: Send a longUrl to shorten and get a shortUrl back
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                url:
+                  type: string
+                  description: The Url you want to shorten
+                  example: 'http://maxenergy.internal/formular?step=1&abc'
+        required: true
+      responses:
+        200:
+          description: successful shortened
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shortUrl:
+                    type: string
+                    example: 'http://maxenergy.internal/12345678' 
+        400:
+          description: Bad request, your payload is wrong in some way.
+          content:
+            text/plain:
+              schema:
+                type: string
+              examples:
+                noUrlParam:
+                  value: "No url param present"
+                invalidUrl:
+                  value: "No valid Url provided"
+                invalidDomain:
+                  value: "Invalid base domain"
+        500:
+          description: Something broke in the database
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: Something broke in the database
